@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVARA – Modern. Professional. Innovative.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #1a2744;
+  --navy-deep:  #0d1628;
+  --navy-mid:   #243153;
+  --gold:       #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-pale:  #f5e8c4;
+  --cream:      #faf8f3;
+  --white:      #ffffff;
+  --gray-light: #f2f0eb;
+  --gray-mid:   #d0ccc0;
+  --text-body:  #4a4740;
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Jost', sans-serif;
+  --max-w: 1280px;
+  --section-pad: clamp(60px, 8vw, 120px);
+  --side-pad: clamp(20px, 5vw, 80px);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-body);
+  overflow-x: hidden;
+}
+
+/* ─── UTILITIES ─── */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+}
+
+.section-label {
+  font-size: clamp(10px, 1vw, 12px);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-body {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.8;
+  color: var(--text-body);
+  font-weight: 300;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(13, 22, 40, 0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  transition: box-shadow 0.3s;
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--side-pad);
+  height: clamp(60px, 5vw, 74px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-mark {
+  width: clamp(36px, 3vw, 44px);
+  height: clamp(36px, 3vw, 44px);
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.5vw, 22px);
+  color: var(--navy-deep);
+  flex-shrink: 0;
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: clamp(13px, 1.1vw, 16px);
+  letter-spacing: 0.22em;
+  color: var(--white);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: clamp(11px, 0.85vw, 13px);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy-deep) !important;
+  padding: 9px 22px;
+  border-radius: 2px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--navy-deep) !important; }
+
+/* hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--navy-deep);
+  padding: 20px var(--side-pad) 28px;
+  gap: 20px;
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+.mobile-menu a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.mobile-menu.open { display: flex; }
+
+/* ─── HERO ─── */
+#home {
+  min-height: 100vh;
+  background: var(--navy-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(100px, 12vh, 140px) var(--side-pad) clamp(80px, 10vh, 120px);
+  text-align: center;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(201,168,76,0.04) 0, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(90deg, rgba(201,168,76,0.04) 0, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 60px);
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: clamp(300px, 50vw, 700px);
+  height: clamp(300px, 50vw, 700px);
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-arc {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: clamp(50px, 7vw, 100px);
+  background: var(--cream);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.hero-logo-wrap {
+  width: clamp(100px, 12vw, 150px);
+  height: clamp(100px, 12vw, 150px);
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 36px;
+  animation: pulse-ring 3s ease-in-out infinite, fadeUp 0.6s ease both 0.1s;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.15); }
+  50%       { box-shadow: 0 0 0 18px rgba(201,168,76,0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-logo-inner {
+  width: 82%;
+  height: 82%;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-logo-inner svg { width: 65%; height: 65%; }
+
+.hero-tag {
+  font-size: clamp(10px, 0.85vw, 12px);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: block;
+  animation: fadeUp 0.6s ease both 0.25s;
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.0;
+  margin-bottom: 24px;
+  letter-spacing: 0.03em;
+  animation: fadeUp 0.6s ease both 0.4s;
+}
+.hero-h1 span { color: var(--gold-light); }
+
+.hero-sub {
+  font-size: clamp(15px, 1.2vw, 19px);
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto 44px;
+  font-weight: 300;
+  animation: fadeUp 0.6s ease both 0.55s;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.6s ease both 0.7s;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  font-weight: 700;
+  font-size: clamp(12px, 0.9vw, 14px);
+  letter-spacing: 0.16em;
+  padding: clamp(13px, 1.2vw, 16px) clamp(28px, 2.5vw, 40px);
+  border-radius: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(201,168,76,0.5);
+  color: var(--gold-light);
+  font-weight: 500;
+  font-size: clamp(12px, 0.9vw, 14px);
+  letter-spacing: 0.12em;
+  padding: clamp(12px, 1.2vw, 15px) clamp(24px, 2vw, 36px);
+  border-radius: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+}
+.btn-ghost:hover { background: rgba(201,168,76,0.1); }
+
+/* ─── ABOUT ─── */
+#about {
+  background: var(--cream);
+  padding: var(--section-pad) 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-card-big {
+  background: var(--navy);
+  border-radius: 6px;
+  padding: clamp(30px, 4vw, 56px);
+  position: relative;
+  overflow: hidden;
+}
+.about-card-big::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+
+.about-n {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 12vw, 160px);
+  font-weight: 700;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  position: absolute;
+  bottom: -10px;
+  right: 20px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 26px);
+  color: var(--white);
+  line-height: 1.5;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.about-quote-mark {
+  font-size: clamp(48px, 6vw, 80px);
+  color: var(--gold);
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+}
+
+.about-author {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-avatar {
+  width: clamp(42px, 4vw, 54px);
+  height: clamp(42px, 4vw, 54px);
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--navy-deep);
+  flex-shrink: 0;
+}
+
+.about-author-name {
+  font-size: clamp(14px, 1vw, 16px);
+  color: var(--white);
+  font-weight: 500;
+}
+.about-author-role {
+  font-size: clamp(11px, 0.8vw, 13px);
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--gray-mid);
+  margin-top: clamp(40px, 5vw, 60px);
+  border: 1px solid var(--gray-mid);
+}
+
+.stat-cell {
+  background: var(--white);
+  padding: clamp(18px, 2.5vw, 32px) 16px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+}
+
+.stat-lbl {
+  font-size: clamp(10px, 0.75vw, 12px);
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 6px;
+  display: block;
+}
+
+/* ─── DIVIDER ─── */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 var(--side-pad);
+}
+
+/* ─── GALLERY ─── */
+#gallery {
+  background: var(--navy);
+  padding: var(--section-pad) 0;
+}
+
+#gallery .section-title { color: var(--white); }
+#gallery .section-body  { color: rgba(255,255,255,0.5); margin-bottom: clamp(36px, 5vw, 60px); }
+
+.gallery-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(36px, 5vw, 60px);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.gallery-header-text { flex: 1; min-width: 240px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.gallery-card {
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Featured card spans 2 cols on desktop */
+.gallery-card.featured { grid-column: span 2; }
+
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 4/3;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-card.featured .gallery-thumb { aspect-ratio: 16/9; }
+
+.gallery-geo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.gallery-geo svg { width: 100%; height: 100%; }
+
+.gallery-icon {
+  position: relative;
+  z-index: 1;
+  opacity: 0.18;
+}
+.gallery-icon svg { width: clamp(40px, 5vw, 64px); height: clamp(40px, 5vw, 64px); }
+.gallery-card.featured .gallery-icon svg { width: clamp(56px, 7vw, 88px); height: clamp(56px, 7vw, 88px); }
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,22,40,0.92) 0%, rgba(13,22,40,0.1) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(14px, 2vw, 28px);
+  z-index: 2;
+}
+
+.gallery-card-tag {
+  font-size: clamp(9px, 0.7vw, 11px);
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.gallery-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.gallery-card.featured .gallery-card-title { font-size: clamp(20px, 2.5vw, 34px); }
+
+.gallery-card-desc {
+  font-size: clamp(11px, 0.8vw, 13px);
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+/* bg colors */
+.gc1 { background: linear-gradient(135deg, #1a2744, #0d1628); }
+.gc2 { background: linear-gradient(135deg, #243153, #1a2744); }
+.gc3 { background: linear-gradient(135deg, #1e3a5f, #2a4a72); }
+.gc4 { background: linear-gradient(135deg, #0d1628, #243153); }
+.gc5 { background: linear-gradient(135deg, #243153, #0d1628); }
+.gc6 { background: linear-gradient(135deg, #2a3d5c, #1a2744); }
+.gc7 { background: linear-gradient(135deg, #1a2744, #243153); }
+
+/* ─── CONTACT ─── */
+#contact {
+  background: var(--cream);
+  padding: var(--section-pad) 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+.contact-info-card {
+  background: var(--navy);
+  border-radius: 6px;
+  padding: clamp(28px, 4vw, 50px);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+
+.contact-name {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.contact-role {
+  font-size: clamp(10px, 0.8vw, 12px);
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  display: block;
+}
+
+.contact-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+
+.contact-icon {
+  width: clamp(38px, 3.5vw, 46px);
+  height: clamp(38px, 3.5vw, 46px);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg {
+  width: 17px; height: 17px;
+  stroke: var(--gold); fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-info-lbl {
+  font-size: clamp(9px, 0.7vw, 11px);
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.contact-info-val {
+  font-size: clamp(13px, 1vw, 16px);
+  color: var(--white);
+  font-weight: 400;
+}
+
+.map-placeholder {
+  width: 100%;
+  height: clamp(130px, 15vw, 200px);
+  background: var(--navy-deep);
+  border-radius: 4px;
+  margin-top: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(201,168,76,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-grid {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(201,168,76,0.06) 0, rgba(201,168,76,0.06) 1px, transparent 1px, transparent 30px),
+    repeating-linear-gradient(90deg, rgba(201,168,76,0.06) 0, rgba(201,168,76,0.06) 1px, transparent 1px, transparent 30px);
+}
+
+.map-pin   { font-size: clamp(22px, 2.5vw, 30px); position: relative; }
+.map-val   { font-size: clamp(12px, 1vw, 15px); color: var(--gold); letter-spacing: 0.08em; font-weight: 500; position: relative; }
+.map-label { font-size: clamp(10px, 0.8vw, 12px); color: rgba(255,255,255,0.35); letter-spacing: 0.12em; position: relative; }
+
+/* form */
+.form-card {
+  background: var(--white);
+  border-radius: 6px;
+  padding: clamp(28px, 4vw, 50px);
+  border: 1px solid var(--gray-light);
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.5vw, 34px);
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-sub {
+  font-size: clamp(13px, 0.9vw, 15px);
+  color: var(--text-body);
+  margin-bottom: clamp(24px, 3vw, 36px);
+  font-weight: 300;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: clamp(10px, 0.75vw, 12px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--gray-mid);
+  background: var(--cream);
+  border-radius: 3px;
+  padding: clamp(10px, 1vw, 14px) 16px;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1vw, 16px);
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+.form-group textarea { min-height: clamp(110px, 12vw, 160px); resize: vertical; }
+
+.btn-submit {
+  width: 100%;
+  padding: clamp(13px, 1.3vw, 17px);
+  background: var(--navy);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: clamp(12px, 0.9vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.btn-submit:hover { background: var(--navy-mid); }
+
+.socials-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.social-btn {
+  width: clamp(38px, 3.5vw, 46px);
+  height: clamp(38px, 3.5vw, 46px);
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.social-btn svg { width: 17px; height: 17px; stroke: var(--navy); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.social-btn:hover { background: var(--navy); }
+.social-btn:hover svg { stroke: var(--gold); }
+
+/* ─── DESIGN DOC ─── */
+#design-doc {
+  background: var(--white);
+  padding: var(--section-pad) 0;
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(40px, 5vw, 70px);
+}
+
+.doc-full { grid-column: 1 / -1; }
+
+.doc-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 28px);
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.doc-body {
+  font-size: clamp(13px, 0.9vw, 15px);
+  line-height: 1.9;
+  color: var(--text-body);
+  font-weight: 300;
+}
+
+.palette-row {
+  display: flex;
+  gap: clamp(10px, 1.5vw, 18px);
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.palette-swatch { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+
+.swatch-box {
+  width: clamp(46px, 5vw, 62px);
+  height: clamp(46px, 5vw, 62px);
+  border-radius: 4px;
+  border: 1px solid var(--gray-light);
+}
+
+.swatch-name { font-size: clamp(9px, 0.7vw, 11px); color: var(--text-body); text-align: center; font-weight: 500; }
+.swatch-hex  { font-size: clamp(8px, 0.65vw, 10px); color: var(--gray-mid); text-align: center; font-family: monospace; }
+
+.type-samples { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+
+.type-row { display: flex; align-items: baseline; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--gray-light); }
+.type-label { font-size: clamp(10px, 0.75vw, 12px); color: var(--gray-mid); width: 100px; flex-shrink: 0; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.nav-flow-steps { display: flex; flex-direction: column; gap: 0; margin-top: 18px; }
+.nav-flow-step  { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gray-light); }
+
+.flow-num {
+  width: 30px; height: 30px;
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+.flow-text { font-size: clamp(13px, 0.9vw, 15px); color: var(--text-body); line-height: 1.6; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy-deep);
+  padding: clamp(40px, 5vw, 64px) var(--side-pad);
+  border-top: 1px solid rgba(201,168,76,0.18);
+}
+
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-mark {
+  width: 40px; height: 40px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 20px;
+  color: var(--navy-deep);
+}
+
+.footer-name {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.25em;
+  color: var(--white);
+}
+
+.footer-tagline {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+}
+
+.footer-copy {
+  font-size: clamp(11px, 0.8vw, 13px);
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-card.featured { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { order: -1; }
+
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-card.featured { grid-column: 1 / -1; }
+
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .doc-grid { grid-template-columns: 1fr; }
+
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-copy { text-align: left; }
+
+  .gallery-header-row { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-card.featured { grid-column: auto; }
+  .hero-cta-row { flex-direction: column; align-items: center; }
+  .btn-gold, .btn-ghost { width: 100%; justify-content: center; max-width: 300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">
+      <div class="nav-logo-mark">N</div>
+      <span class="nav-brand">NOVARA</span>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"    onclick="toggleMenu()">Home</a>
+    <a href="#about"   onclick="toggleMenu()">About</a>
+    <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-glow"    aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-logo-wrap" aria-label="NOVARA logo">
+      <div class="hero-logo-inner">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="32" cy="32" rx="27" ry="27" stroke="#c9a84c" stroke-width="1.5" opacity="0.55"/>
+          <ellipse cx="32" cy="32" rx="20" ry="20" stroke="#c9a84c" stroke-width="1"   opacity="0.35"/>
+          <ellipse cx="32" cy="32" rx="13" ry="13" stroke="#c9a84c" stroke-width="0.8" opacity="0.25"/>
+          <path d="M18 47 L18 17 L32 41 L46 17 L46 47" stroke="#1a2744" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <span class="hero-tag">Est. 2024 · Šiauliai, Lithuania</span>
+    <h1 class="hero-h1">Welcome to<br><span>NOVARA</span></h1>
+    <p class="hero-sub">Modern solutions with creativity, professionalism, and innovation — crafted for the world of tomorrow.</p>
+
+    <div class="hero-cta-row">
+      <a href="#gallery" class="btn-gold">Explore More</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-arc" aria-hidden="true"></div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-visual">
+        <div class="about-card-big">
+          <div class="about-n" aria-hidden="true">N</div>
+          <span class="about-quote-mark">"</span>
+          <p class="about-quote">Modern solutions with creativity, professionalism, and innovation.</p>
+          <div class="about-author">
+            <div class="about-avatar">N</div>
+            <div>
+              <p class="about-author-name">Nizam Uddin</p>
+              <p class="about-author-role">Founder · NOVARA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="section-label">About Novara</span>
+        <h2 class="section-title">Driven by Vision.<br>Built with Purpose.</h2>
+        <p class="section-body">NOVARA is a forward-thinking brand committed to delivering quality-first solutions with an aesthetic that communicates confidence and clarity. Every project reflects a deep dedication to precision, originality, and professional excellence.<br><br>Based in Šiauliai, Lithuania, NOVARA bridges creative thinking with structured execution — bringing ideas to life with elegance and impact.</p>
+
+        <div class="stat-row">
+          <div class="stat-cell">
+            <span class="stat-num">6+</span>
+            <span class="stat-lbl">Projects</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">100%</span>
+            <span class="stat-lbl">Quality</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">1</span>
+            <span class="stat-lbl">Vision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header-row">
+      <div class="gallery-header-text">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title" style="color:var(--white);">Our Work</h2>
+        <p class="section-body" style="color:rgba(255,255,255,0.5);">A curated selection of projects crafted with precision and creative direction.</p>
+      </div>
+      <a href="#contact" class="btn-gold" style="flex-shrink:0;">Start a Project</a>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- Featured -->
+      <div class="gallery-card featured">
+        <div class="gallery-thumb gc1">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <polygon points="0,450 400,0 800,450" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+              <polygon points="80,450 480,0 880,450" fill="none" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+              <circle cx="400" cy="225" r="140" fill="none" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+              <circle cx="400" cy="225" r="90"  fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="6" y="10" width="52" height="40" rx="3" stroke="#c9a84c" stroke-width="2" fill="none"/>
+              <path d="M6 20h52" stroke="#c9a84c" stroke-width="1.5"/>
+              <rect x="12" y="28" width="18" height="14" rx="1" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M36 30h14M36 36h10M36 40h8" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Branding · Identity</span>
+            <p class="gallery-card-title">Brand Identity System</p>
+            <p class="gallery-card-desc">Full visual identity, logo design &amp; comprehensive style guide</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb gc2">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice">
+              <circle cx="150" cy="112" r="90" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+              <circle cx="150" cy="112" r="55" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="10" width="28" height="36" rx="2" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <rect x="14" y="6" width="28" height="36" rx="2" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <path d="M10 20h18M10 27h14M10 33h10" stroke="#c9a84c" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Print · Design</span>
+            <p class="gallery-card-title">Print Collateral</p>
+            <p class="gallery-card-desc">Business cards, brochures &amp; marketing materials</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb gc3">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice">
+              <path d="M0 112 Q75 20 150 112 Q225 204 300 112" stroke="rgba(201,168,76,0.12)" stroke-width="1" fill="none"/>
+              <path d="M0 80  Q75 0  150 80  Q225 160 300 80" stroke="rgba(201,168,76,0.08)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="6" width="28" height="20" rx="2" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <path d="M16 26v6M10 32h12" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="20" y="22" width="24" height="20" rx="2" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <circle cx="32" cy="32" r="4" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Web · UI/UX</span>
+            <p class="gallery-card-title">Web Platform</p>
+            <p class="gallery-card-desc">Responsive interface design &amp; development</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb gc4">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice">
+              <line x1="0" y1="0" x2="300" y2="225" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+              <line x1="300" y1="0" x2="0" y2="225" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+              <rect x="90" y="60" width="120" height="90" rx="2" stroke="rgba(201,168,76,0.1)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 40 L8 30 L18 20 L28 30 L38 16 L44 16" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 40h36" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="38" cy="16" r="3" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Strategy · Analytics</span>
+            <p class="gallery-card-title">Growth Analysis</p>
+            <p class="gallery-card-desc">Data-driven insights &amp; performance reporting</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb gc5">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice">
+              <rect x="50" y="30" width="200" height="165" rx="4" stroke="rgba(201,168,76,0.1)" stroke-width="1" fill="none"/>
+              <rect x="80" y="55" width="140" height="115" rx="2" stroke="rgba(201,168,76,0.07)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="14" width="36" height="28" rx="3" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <path d="M16 14V10a8 8 0 0116 0v4" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="24" cy="28" r="4" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M24 32v4" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Security · Trust</span>
+            <p class="gallery-card-title">Secure Solutions</p>
+            <p class="gallery-card-desc">Privacy-first design &amp; compliance</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="gallery-card">
+        <div class="gallery-thumb gc6">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice">
+              <polygon points="150,15 280,195 20,195" stroke="rgba(201,168,76,0.1)" stroke-width="1" fill="none"/>
+              <polygon points="150,50 245,185 55,185" stroke="rgba(201,168,76,0.07)" stroke-width="1" fill="none"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 6L42 18v12c0 9-8 16-18 19C14 46 6 39 6 30V18L24 6z" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M16 24l6 6 10-10" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Quality · Compliance</span>
+            <p class="gallery-card-title">Quality Assurance</p>
+            <p class="gallery-card-desc">End-to-end testing &amp; validation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 – wide -->
+      <div class="gallery-card featured">
+        <div class="gallery-thumb gc7">
+          <div class="gallery-geo">
+            <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+              <circle cx="130" cy="150" r="110" fill="none" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+              <circle cx="400" cy="150" r="110" fill="none" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+              <circle cx="670" cy="150" r="110" fill="none" stroke="rgba(201,168,76,0.09)" stroke-width="1"/>
+              <line x1="0" y1="150" x2="800" y2="150" stroke="rgba(201,168,76,0.05)" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="gallery-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="22" cy="20" r="10" stroke="#c9a84c" stroke-width="1.8" fill="none"/>
+              <path d="M6 54c0-8.8 7.2-16 16-16s16 7.2 16 16" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <circle cx="48" cy="20" r="7" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M54 48c0-5.5-4-10-9-11" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-card-tag">Community · Engagement</span>
+            <p class="gallery-card-title">Partnership &amp; Outreach</p>
+            <p class="gallery-card-desc">Building meaningful connections across communities</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2 class="section-title" style="margin-bottom:clamp(36px,5vw,60px);">Let's Connect</h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-info-card">
+        <p class="contact-name">Nizam Uddin</p>
+        <span class="contact-role">Student · NOVARA</span>
+
+        <div class="contact-info-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.8 11.6 19.8 19.8 0 01.72 2.94 2 2 0 012.7.75h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 8.26a16 16 0 006.07 6.07l.87-.87a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="contact-info-lbl">Phone</p>
+            <p class="contact-info-val">+3706583483</p>
+          </div>
+        </div>
+
+        <div class="contact-info-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="contact-info-lbl">Address</p>
+            <p class="contact-info-val">Dubijos g. 1A, Siauliai</p>
+          </div>
+        </div>
+
+        <div class="contact-info-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <p class="contact-info-lbl">Email</p>
+            <p class="contact-info-val">novara@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div class="map-grid"></div>
+          <span class="map-pin">📍</span>
+          <span class="map-val">Siauliai, Lithuania</span>
+          <span class="map-label">Dubijos g. 1A</span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <p class="form-title">Send a Message</p>
+        <p class="form-sub">We'll get back to you as soon as possible.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="e.g. Jonas Petrauskas">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="How can we help?">
+        </div>
+
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here…"></textarea>
+        </div>
+
+        <button class="btn-submit">Send Message</button>
+
+        <div class="socials-row" aria-label="Social media">
+          <a href="#" class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DESIGN DOC ─── -->
+<section id="design-doc">
+  <div class="container">
+    <span class="section-label">Assignment</span>
+    <h2 class="section-title" style="margin-bottom:clamp(36px,5vw,56px);">Design Documentation</h2>
+
+    <div class="doc-grid">
+
+      <div class="doc-full">
+        <h3 class="doc-h2">UI/UX Explanation</h3>
+        <p class="doc-body">
+          NOVARA's website is built with a fully fluid responsive layout that adapts gracefully from 320px mobile screens all the way to 1920px+ ultrawide desktops. CSS <code>clamp()</code> functions are used throughout for typography, spacing, and component sizing — meaning every element scales proportionally with the viewport rather than jumping between fixed breakpoints.<br><br>
+          The design system draws directly from the NOVARA logo: deep navy blue (#0d1628 to #1a2744) as the dominant color, warm gold (#c9a84c) as the accent, and an off-white cream (#faf8f3) as the background. This creates a luxury-editorial tension that elevates the brand above typical student project aesthetics.<br><br>
+          Typography pairs Cormorant Garamond (a refined serif display font) with Jost (a geometric humanist sans-serif), creating contrast between headline grandeur and body legibility. Staggered CSS keyframe animations on the hero section create a polished first impression. The gallery uses a three-column asymmetric grid on desktop that collapses to two columns on tablet and single column on mobile. Navigation includes a fully functional hamburger menu for small screens. Every interactive element — buttons, form fields, gallery cards, social icons — has hover states and smooth transitions built in.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="doc-h2">Color Palette</h3>
+        <div class="palette-row">
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#0d1628;"></div>
+            <span class="swatch-name">Navy Deep</span>
+            <span class="swatch-hex">#0d1628</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#1a2744;"></div>
+            <span class="swatch-name">Navy</span>
+            <span class="swatch-hex">#1a2744</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#243153;"></div>
+            <span class="swatch-name">Navy Mid</span>
+            <span class="swatch-hex">#243153</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#c9a84c; border-color:#c9a84c;"></div>
+            <span class="swatch-name">Gold</span>
+            <span class="swatch-hex">#c9a84c</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#e8c97a; border-color:#e8c97a;"></div>
+            <span class="swatch-name">Gold Light</span>
+            <span class="swatch-hex">#e8c97a</span>
+          </div>
+          <div class="palette-swatch">
+            <div class="swatch-box" style="background:#faf8f3;"></div>
+            <span class="swatch-name">Cream</span>
+            <span class="swatch-hex">#faf8f3</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="doc-h2">Typography</h3>
+        <div class="type-samples">
+          <div class="type-row">
+            <span class="type-label">Hero H1</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:#1a2744;line-height:1;">NOVARA</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">Section H2</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.5vw,32px);font-weight:600;color:#1a2744;">Section Title</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">Body Text</span>
+            <span style="font-family:'Jost',sans-serif;font-size:15px;font-weight:300;color:#4a4740;">Readable body copy, clean &amp; elegant.</span>
+          </div>
+          <div class="type-row">
+            <span class="type-label">Label / Tag</span>
+            <span style="font-family:'Jost',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:#c9a84c;">Category Label</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-full">
+        <h3 class="doc-h2">Navigation Flow</h3>
+        <div class="nav-flow-steps">
+          <div class="nav-flow-step">
+            <div class="flow-num">1</div>
+            <p class="flow-text"><strong>Home (Hero)</strong> — Animated NOVARA logo, headline, brand tagline, and two CTAs: "Explore More" scrolls to Gallery, "Get in Touch" scrolls to Contact.</p>
+          </div>
+          <div class="nav-flow-step">
+            <div class="flow-num">2</div>
+            <p class="flow-text"><strong>About</strong> — Two-column layout with a branded quote card on the left and brand description + stat counters on the right. Collapses to single column on mobile.</p>
+          </div>
+          <div class="nav-flow-step">
+            <div class="flow-num">3</div>
+            <p class="flow-text"><strong>Gallery</strong> — Asymmetric 3-column grid (desktop) with 7 themed project cards. Featured wide cards span full width. Collapses to 2-col on tablet, 1-col on mobile.</p>
+          </div>
+          <div class="nav-flow-step">
+            <div class="flow-num">4</div>
+            <p class="flow-text"><strong>Contact</strong> — Two-column layout: info card (left) with all business card details + map placeholder, and a contact form (right) with name/email/subject/message fields.</p>
+          </div>
+          <div class="nav-flow-step">
+            <div class="flow-num">5</div>
+            <p class="flow-text"><strong>Fixed Navigation</strong> — Always visible at top. Desktop shows full links + CTA button. Mobile shows hamburger icon that toggles a dropdown menu. Smooth scroll between all sections.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-mark">N</div>
+      <div>
+        <p class="footer-name">NOVARA</p>
+        <p class="footer-tagline">Modern. Professional. Innovative.</p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <p>© 2024 Nizam Uddin · Šiauliai, Lithuania</p>
+      <p style="margin-top:4px;">novara@gmail.com · +3706583483</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// Close mobile menu on outside click
+document.addEventListener('click', function(e) {
+  const nav = document.getElementById('navbar');
+  if (!nav.contains(e.target)) {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+});
+
+// Subtle nav shadow on scroll
+window.addEventListener('scroll', function() {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 40) {
+    nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
